@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Ethiopian calendar with holidays, fasting days, date converter, events, reminders and weather.">
+  <title>Ethiopian Calendar | የኢትዮጵያ ቀን መቁጠሪያ</title>
+
+  <!-- PWA: install on the home screen + work offline -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ethiopian Calendar">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="application-name" content="Ethiopian Calendar">
+  <link rel="preload" href="fonts/noto-ethiopic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <!-- Header + tabs (sticky) -->
+    <div class="sticky-top">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="title-block" id="todayTitle" aria-label="Go to today">
+          <span class="t-main" id="hdrMain"></span>
+          <span class="t-sub" id="hdrSub"></span>
+        </button>
+      </header>
+
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+    </div>
+
+    <!-- Views -->
+    <main class="views">
+      <section class="view" id="v-calendar"></section>
+      <section class="view" id="v-converter" hidden></section>
+      <section class="view" id="v-agenda" hidden></section>
+      <section class="view" id="v-holidays" hidden></section>
+      <section class="view" id="v-events" hidden></section>
+      <section class="view" id="v-weather" hidden></section>
+    </main>
+  </div>
+
+  <!-- Bottom sheets / dialogs are injected here -->
+  <div id="sheetRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
